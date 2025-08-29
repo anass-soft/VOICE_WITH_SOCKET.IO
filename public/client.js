@@ -1,4 +1,4 @@
-const socket = io("/", {
+const socket = io("https://voicewithsocketio-production.up.railway.app/?room=1", {
   path: "/socket.io",
   transports: ["websocket", "polling"],
   withCredentials: true
