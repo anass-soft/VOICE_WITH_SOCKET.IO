@@ -1,12 +1,19 @@
 {
   "name": "talk",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Simple voice chat app with Socket.IO and Express",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "voice",
+    "chat",
+    "socket.io",
+    "express",
+    "webrtc"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
