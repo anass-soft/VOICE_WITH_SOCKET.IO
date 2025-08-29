@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Chat + Lobby</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="app">
+    <h1>🔊 Simple Voice Chat</h1>
+
+    <!-- Lobby -->
+    <section id="lobby">
+      <div class="row">
+        <div class="card">
+          <h2>Create / Join</h2>
+          <form id="join-form">
+            <input id="name" placeholder="Your name" required />
+            <input id="room" placeholder="Room ID (e.g., team-standup)" required />
+            <button type="submit">Join</button>
+          </form>
+          <div class="hint">Tip: shareable link appears after you join.</div>
+        </div>
+
+        <div class="card">
+          <div class="header-row">
+            <h2>Lobby (Rooms)</h2>
+            <button id="refreshRooms" class="ghost">↻ Refresh</button>
+          </div>
+          <div id="roomList" class="room-list empty">
+            <div class="empty-state">No active rooms yet — create one!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- In-room controls -->
+    <section id="inroom" class="hidden">
+      <div class="controls">
+        <button id="muteBtn" disabled>Mute</button>
+        <button id="leaveBtn" class="ghost">Leave</button>
+        <span id="status">Not connected</span>
+      </div>
+
+      <div class="share card">
+        <div class="share-line">
+          <span>Room link:</span>
+          <input id="roomLink" readonly />
+          <button id="copyLinkBtn">Copy</button>
+        </div>
+      </div>
+
+      <h2>Participants</h2>
+      <div id="peers" class="peers"></div>
+
+      <!-- Hidden local audio -->
+      <audio id="localAudio" autoplay playsinline muted></audio>
+    </section>
+  </div>
+
+  <script src="client.js" defer></script>
+</body>
+</html>

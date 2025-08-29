@@ -1,0 +1,43 @@
+:root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+body { margin: 0; background: #0f172a; color: #e2e8f0; }
+.app { max-width: 980px; margin: 40px auto; padding: 24px; background: #111827; border-radius: 16px; }
+h1, h2 { margin-top: 0; }
+.hidden { display: none !important; }
+
+.card { background: #0b1220; border: 1px solid #1f2937; border-radius: 14px; padding: 16px; }
+.row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 800px) { .row { grid-template-columns: 1fr; } }
+
+#join-form { display: flex; gap: 8px; margin-bottom: 10px; }
+#join-form input, .share-line input {
+  flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #374151; background:#0b1220; color:#e2e8f0;
+}
+#join-form button, #muteBtn, #copyLinkBtn, #leaveBtn, .room-action {
+  padding: 10px 14px; border: 0; border-radius: 10px; background: #2563eb; color: white; cursor: pointer;
+}
+#join-form button:hover, #muteBtn:hover, #copyLinkBtn:hover, .room-action:hover { background: #1d4ed8; }
+.ghost { background: #0b1220; border: 1px solid #374151; }
+.ghost:hover { background: #111827; }
+
+.hint { opacity: 0.8; font-size: 14px; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.share { margin: 14px 0 6px; }
+.share-line { display: flex; gap: 8px; align-items: center; }
+.share-line span { opacity: 0.9; }
+#roomLink { min-width: 220px; }
+
+.header-row { display: flex; align-items: center; justify-content: space-between; }
+
+.room-list { display: grid; gap: 10px; }
+.room-item { display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #1f2937; border-radius: 12px; background: #0b1220; }
+.room-meta { display: flex; gap: 8px; align-items: baseline; }
+.room-id { font-weight: 600; }
+.room-count { opacity: 0.8; font-size: 14px; }
+.room-actions { display: flex; gap: 8px; }
+.empty-state { opacity: 0.75; font-style: italic; }
+.room-list.empty .room-item { display: none; }
+
+#peers { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.peer { border: 1px solid #1f2937; border-radius: 12px; padding: 10px; background: #0b1220; }
+.peer .name { font-weight: 600; margin-bottom: 6px; }
+.peer audio { width: 100%; outline: none; }
